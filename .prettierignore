@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+build/
+dist/
+*/build/
+*/dist/
+
+# Package files
+package-lock.json
+yarn.lock
+
+# Generated files
+*.log
+*.tsbuildinfo
+
+# Environment files
+.env*
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
