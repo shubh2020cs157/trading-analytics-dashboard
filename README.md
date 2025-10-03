@@ -2,6 +2,18 @@
 
 A modern, responsive analytics dashboard for comprehensive trading performance monitoring. Built with industry best practices using React, TypeScript, and Express.js.
 
+## 📸 Demo Screenshots
+
+### Desktop View - Main Dashboard
+
+![Desktop Dashboard](images/image1.png)
+_Main dashboard showing comprehensive trading analytics with interactive charts_
+
+### Desktop View - Recent Trades
+
+![Recent Trades](images/image2.png)
+_Detailed view of recent trading activity and performance metrics_
+
 ## 🚀 Features
 
 - **Real-time Performance Metrics**: Win rate, profit factor, average return, and more
@@ -14,6 +26,7 @@ A modern, responsive analytics dashboard for comprehensive trading performance m
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **React 18** with TypeScript
 - **Tailwind CSS** for styling
 - **Recharts** for data visualization
@@ -21,6 +34,7 @@ A modern, responsive analytics dashboard for comprehensive trading performance m
 - **Lucide React** for icons
 
 ### Backend
+
 - **Express.js** with TypeScript
 - **CORS** for cross-origin requests
 - **Helmet** for security headers
@@ -39,13 +53,15 @@ A modern, responsive analytics dashboard for comprehensive trading performance m
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
+
+- Node.js 18+
 - npm 9+
 
 ### Installation
+
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/trading-analytics-dashboard.git
+git clone https://github.com/shubh2020cs157/trading-analytics-dashboard.git
 cd trading-analytics-dashboard
 
 # Install dependencies
@@ -55,8 +71,18 @@ npm install
 npm run dev
 ```
 
+### Application URLs
+
+After running `npm run dev`, the application will be available at:
+
+- **Frontend Dashboard**: http://localhost:4002
+- **Backend API**: http://localhost:4001
+- **API Endpoint**: http://localhost:4001/api/analytics
+
 ### Environment Setup
+
 Environment files are auto-created with default values:
+
 - `client/.env.local` - Frontend configuration
 - `server/.env` - Backend configuration
 
@@ -65,19 +91,43 @@ Environment files are auto-created with default values:
 ```
 trading-analytics-dashboard/
 ├── client/                 # React frontend
+│   ├── public/            # Static assets
 │   ├── src/
 │   │   ├── components/     # Reusable UI components
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── MetricCard.tsx
+│   │   │   ├── WinRateChart.tsx
+│   │   │   ├── PLChart.tsx
+│   │   │   ├── RecentTrades.tsx
+│   │   │   ├── LoadingSpinner.tsx
+│   │   │   └── ErrorBoundary.tsx
 │   │   ├── hooks/         # Custom React hooks
+│   │   │   └── useAnalytics.ts
 │   │   ├── services/      # API services
-│   │   └── types/         # TypeScript definitions
+│   │   │   └── api.ts
+│   │   ├── types/         # TypeScript definitions
+│   │   │   └── analytics.ts
+│   │   ├── App.tsx        # Main application component
+│   │   └── index.tsx      # Application entry point
+│   ├── .env.local         # Client environment variables
 │   └── package.json
 ├── server/                # Express backend
 │   ├── src/
 │   │   ├── routes/        # API routes
+│   │   │   └── analytics.ts
 │   │   ├── utils/         # Utility functions
-│   │   └── types/         # TypeScript definitions
+│   │   │   └── mockData.ts
+│   │   ├── types/         # TypeScript definitions
+│   │   │   └── analytics.ts
+│   │   └── index.ts       # Server entry point
+│   ├── .env               # Server environment variables
 │   └── package.json
-└── package.json           # Root workspace configuration
+├── .env.example           # Environment template
+├── .gitignore            # Git ignore rules
+├── .prettierrc           # Prettier configuration
+├── .prettierignore       # Prettier ignore rules
+├── eslint.config.js      # ESLint configuration
+└── package.json          # Root workspace configuration
 ```
 
 ## 🎯 Available Commands
@@ -100,8 +150,12 @@ npm run clean            # Clean build artifacts
 
 ## 🌐 API Endpoints
 
-- `GET /api/analytics` - Retrieve trading performance metrics
+- `GET /api/analytics` - Retrieve trading performance metrics (returns mock data)
 - `GET /api/health` - Health check endpoint
+
+### Data Source
+
+This application uses **mock data generation** for demonstration purposes. Each API call generates fresh random trading data, which is why metrics change on page refresh. In a production environment, this would connect to a real database.
 
 ## 🎨 Design Features
 
@@ -115,12 +169,14 @@ npm run clean            # Clean build artifacts
 ## 🔧 Development
 
 ### Code Quality
+
 - **ESLint**: Code linting with TypeScript support
 - **Prettier**: Code formatting
 - **TypeScript**: Full type safety
 - **Modern React**: Latest React patterns and hooks
 
 ### Architecture
+
 - **Monorepo**: npm workspaces for efficient dependency management
 - **Component-based**: Modular, reusable components
 - **Type-safe**: End-to-end TypeScript implementation
@@ -129,6 +185,7 @@ npm run clean            # Clean build artifacts
 ## 📱 Responsive Design
 
 The dashboard is fully responsive and optimized for:
+
 - **Desktop**: Full feature set with side-by-side layouts
 - **Tablet**: Adapted layouts with touch-friendly interactions
 - **Mobile**: Stacked layouts with optimized navigation
@@ -136,16 +193,56 @@ The dashboard is fully responsive and optimized for:
 ## 🚀 Deployment
 
 ### Production Build
+
 ```bash
 npm run build
 npm run start
 ```
 
 ### Environment Variables
+
+**Server (.env):**
+
 - `NODE_ENV`: Environment (development/production)
-- `PORT`: Server port (default: 3001)
+- `PORT`: Server port (default: 4001)
 - `CORS_ORIGINS`: Allowed CORS origins
+- `API_TIMEOUT`: API request timeout
+
+**Client (.env.local):**
+
 - `REACT_APP_API_URL`: Frontend API URL
+- `REACT_APP_ENV`: Development environment
+- `PORT`: Frontend port (default: 4002)
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+**Port Already in Use:**
+
+```bash
+# If ports 4001 or 4002 are already in use, you can change them in:
+# - server/.env (for backend port)
+# - client/.env.local (for frontend port)
+```
+
+**Dependencies Issues:**
+
+```bash
+# Clean install if you encounter dependency issues
+npm run clean
+npm install
+```
+
+**Environment Variables:**
+
+- Environment files (`.env` and `.env.local`) are created automatically
+- If you need to modify them, restart the development servers
+
+**Data Changes on Refresh:**
+
+- This is expected behavior - the app uses mock data generation
+- Each refresh generates new random trading data for demonstration
 
 ## 🤝 Contributing
 

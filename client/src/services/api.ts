@@ -2,7 +2,7 @@ import axios from 'axios';
 import { AnalyticsData, ApiResponse } from '../types/analytics';
 
 const API_BASE_URL =
-  process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+  process.env.REACT_APP_API_URL || 'http://localhost:4001/api';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

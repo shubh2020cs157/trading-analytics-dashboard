@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 4001;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
 // Middleware
@@ -18,7 +18,7 @@ app.use(
     origin:
       NODE_ENV === 'production'
         ? ['https://yourdomain.com']
-        : ['http://localhost:3000', 'http://localhost:5173'],
+        : ['http://localhost:4002', 'http://localhost:5173'],
     credentials: true,
   })
 );
